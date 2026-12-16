@@ -66,6 +66,14 @@
         rewriter (178 synthetic pairs) matched but did not improve retrieval (recall@5 0.984 vs
         0.988), and is reported as a null result.
       </p>
+      <p class="card-desc">
+        Serving and observability: the search agent is also rewritten as a LangGraph graph with the
+        same evidence coverage as the hand-written agent (0.938 on the same 8 scenarios, no
+        improvement, about 45% more tokens). It is exposed through a FastAPI service with token
+        streaming (SSE), packaged as a non-root Docker image ready to deploy (not deployed), and
+        instrumented with Langfuse traces and latency and cost metrics, with no question or document
+        text in traces by default.
+      </p>
       <div class="card-meta">
         <span class="chip">RAG</span>
         <span class="chip">Hybrid Retrieval</span>
@@ -74,6 +82,10 @@
         <span class="chip">LLM Agents</span>
         <span class="chip">Hugging Face</span>
         <span class="chip">Evaluation</span>
+        <span class="chip">LangGraph</span>
+        <span class="chip">FastAPI</span>
+        <span class="chip">Streaming (SSE)</span>
+        <span class="chip">Langfuse</span>
       </div>
       <a href="https://github.com/mariadass-gabriel/reg-rag" class="card-link" target="_blank" rel="noopener">View code ↗</a>
     </article>
