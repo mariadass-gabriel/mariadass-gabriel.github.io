@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gabriel Mariadass · Portfolio</title>
-<meta name="description" content="Gabriel Mariadass · AI Engineer on LLM and generative AI applications, M.Sc. in Mathematics, Vision, and Machine Learning (MVA), with RAG and LLM agent projects and research in uncertainty estimation.">
+<meta name="description" content="Gabriel Mariadass · AI Engineer on LLM and generative AI applications, M.Sc. in Mathematics, Vision, Learning (MVA), with RAG and LLM agent projects and research in uncertainty estimation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -37,8 +37,8 @@
       <p class="hero-sub">
         M.Sc. MVA at ENS Paris-Saclay and M.Eng. at École Nationale des Ponts et Chaussées, with
         applied ML experience at Dassault Systèmes and Banque de France, ML research at LPSM and
-        NTU, and portfolio projects such as a RAG system with hybrid retrieval, reranking, LoRA and
-        an agent.
+        NTU, and LLM projects such as a RAG system with reranking, LoRA, an agent and a streaming
+        API.
       </p>
       <div class="hero-cta">
         <a href="CV.pdf" class="btn-primary" target="_blank" rel="noopener">View CV ↗</a>
@@ -72,7 +72,9 @@
         improvement, about 45% more tokens). It is exposed through a FastAPI service with token
         streaming (SSE), packaged as a non-root Docker image ready to deploy (not deployed), and
         instrumented with Langfuse traces and latency and cost metrics, with no question or document
-        text in traces by default.
+        text in traces by default. Traces were checked against Langfuse Cloud on the free plan, with
+        question, answer and document text masked; costs shown there use fictitious prices because
+        the model runs locally.
       </p>
       <div class="card-meta">
         <span class="chip">RAG</span>
@@ -501,6 +503,10 @@
       <p class="card-desc">
         Supervised by Badr-Eddine Chérief-Abdellatif and Jérémie Houssineau, at LPSM then NTU.
       </p>
+      <p class="card-desc">
+        Post-internship extension: tested a closed-form precision variant of uCBOpt on LoRA
+        fine-tuning of a small LLM (Qwen2.5-0.5B).
+      </p>
       <div class="card-meta">
         <span class="chip">Uncertainty Quantification</span>
         <span class="chip">Variational Inference</span>
@@ -535,7 +541,7 @@
       <div class="skill-group">
         <h4>LLM / NLP</h4>
         <p>Transformers, Hugging Face, RAG, LoRA fine-tuning, embeddings, retrieval, reranking,
-        LLM agents, evaluation</p>
+        LangGraph agents, evaluation</p>
       </div>
       <div class="skill-group">
         <h4>ML &amp; Deep Learning</h4>
@@ -544,7 +550,7 @@
       </div>
       <div class="skill-group">
         <h4>ML Engineering</h4>
-        <p>Docker, FastAPI, CI/CD (GitHub Actions), GCP, MLflow, pytest, Git</p>
+        <p>Docker, FastAPI (SSE streaming), Langfuse, CI/CD (GitHub Actions), GCP, MLflow, pytest, Git</p>
       </div>
       <div class="skill-group">
         <h4>Programming</h4>
@@ -572,8 +578,8 @@
     <div class="about-grid">
       <p class="about-text">
         Preparatory classes at Lycée Henri-IV, then an M.Eng. at École Nationale des Ponts et
-        Chaussées (ENPC), whose final year was completed with the M.Sc. Mathematics, Vision, and
-        Machine Learning (MVA) at ENS Paris-Saclay. A gap year was spent on two applied ML
+        Chaussées (ENPC), whose final year was completed with the M.Sc. Mathematics, Vision,
+        Learning (MVA) at ENS Paris-Saclay. A gap year was spent on two applied ML
         engineering roles, and the final-year research internship focused on possibilistic
         variational inference.
       </p>
