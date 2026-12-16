@@ -57,37 +57,15 @@
         <span class="card-tag">RAG &amp; Evaluation</span>
       </div>
       <p class="card-desc">
-        RAG system on DORA, NIS2 and the ANSSI approval guide, combining hybrid retrieval, a
-        cross-encoder reranker, a LoRA fine-tuned query rewriter and a search agent, evaluated on
-        249 questions. Hybrid retrieval with reranking beats dense retrieval on recall@5 (0.988 vs
-        0.916) and MRR (0.917 vs 0.779), with bootstrap confidence intervals. The search agent
-        (search, get_article and compare tools, up to 5 steps) reaches 94% evidence coverage vs 81%
-        for single-pass retrieval on 8 scenarios, not statistically significant. The LoRA query
-        rewriter (178 synthetic pairs) matched but did not improve retrieval (recall@5 0.984 vs
-        0.988), and is reported as a null result.
-      </p>
-      <p class="card-desc">
-        Serving and observability: the search agent is also rewritten as a LangGraph graph with the
-        same evidence coverage as the hand-written agent (0.938 on the same 8 scenarios, no
-        improvement, about 45% more tokens). It is exposed through a FastAPI service with token
-        streaming (SSE), packaged as a non-root Docker image ready to deploy (not deployed), and
-        instrumented with Langfuse traces and latency and cost metrics, with no question or document
-        text in traces by default. Traces were checked against Langfuse Cloud on the free plan, with
-        question, answer and document text masked; costs shown there use fictitious prices because
-        the model runs locally.
+        RAG system on DORA, NIS2 and the ANSSI approval guide, with hybrid retrieval, reranking, a
+        LoRA query rewriter (no retrieval gain) and a search agent. Reranked hybrid retrieval beats
+        dense retrieval on recall@5 (0.988 vs 0.916) on 249 questions. The agent is rewritten in
+        LangGraph and served through a FastAPI streaming API with Langfuse tracing.
       </p>
       <div class="card-meta">
         <span class="chip">RAG</span>
-        <span class="chip">Hybrid Retrieval</span>
-        <span class="chip">Reranking</span>
-        <span class="chip">LoRA Fine-Tuning</span>
         <span class="chip">LLM Agents</span>
-        <span class="chip">Hugging Face</span>
-        <span class="chip">Evaluation</span>
-        <span class="chip">LangGraph</span>
-        <span class="chip">FastAPI</span>
-        <span class="chip">Streaming (SSE)</span>
-        <span class="chip">Langfuse</span>
+        <span class="chip">LoRA Fine-Tuning</span>
       </div>
       <a href="https://github.com/mariadass-gabriel/reg-rag" class="card-link" target="_blank" rel="noopener">View code ↗</a>
     </article>
@@ -162,10 +140,7 @@
         <div class="card-meta">
           <span class="chip">GNN (GINE)</span>
           <span class="chip">Contrastive Learning</span>
-          <span class="chip">Text Embeddings</span>
           <span class="chip">Retrieval</span>
-          <span class="chip">Reranking</span>
-          <span class="chip">LLM Fine-Tuning (LoRA)</span>
         </div>
         <a href="https://github.com/mariadass-gabriel/molecular-graph-captioning" class="card-link" target="_blank" rel="noopener">View code ↗</a>
       </article>
@@ -445,7 +420,7 @@
     <article class="card">
       <div class="card-head">
         <h3>Dassault Systèmes</h3>
-        <span class="card-tag">AI Engineer Intern · GNN for Molecular Retrosynthesis · 01/2025 - 07/2025</span>
+        <span class="card-tag">AI Engineer Intern · 01/2025 - 07/2025</span>
       </div>
       <p class="card-desc">
         Optimized inference of an attention-based GNN for molecular retrosynthesis (text-encoded
@@ -466,7 +441,7 @@
     <article class="card">
       <div class="card-head">
         <h3>Banque de France</h3>
-        <span class="card-tag">Data Scientist · On-site Credit Institution Control Delegation · 09/2024 - 12/2024</span>
+        <span class="card-tag">Data Scientist · 09/2024 - 12/2024</span>
       </div>
       <p class="card-desc">
         Built neural-network challenger models with embeddings for categorical variables on 700K
@@ -494,18 +469,19 @@
         <span class="card-tag">AI Research Intern · LPSM, France &amp; NTU, Singapore · 04/2026 - 08/2026</span>
       </div>
       <p class="card-desc">
-        Research on uncertainty estimation and calibration of deep neural networks (possibilistic
-        variational inference, extending Singh et al., 2026). Reproduced and extended uCBOpt with
-        learned precision and an adaptive SAM radius. Improved ECE (0.025 → 0.014) and NLL
-        (0.272 → 0.252) vs uCBOpt, beat 64-sample IVON on ECE (0.019 → 0.014) with a single
-        forward pass. Documented limits at network scale.
+        Research on uncertainty estimation for deep neural networks, using possibilistic
+        variational inference (extending Singh et al., 2026). Reproduced and extended the uCBOpt
+        method with a learned precision and an adaptive SAM radius. Improved calibration (expected
+        calibration error 0.025 → 0.014) and beat a 64-sample IVON ensemble with a single forward
+        pass, cutting the inference cost.
       </p>
       <p class="card-desc">
-        Supervised by Badr-Eddine Chérief-Abdellatif and Jérémie Houssineau, at LPSM then NTU.
+        Internship supervised by Badr-Eddine Chérief-Abdellatif (LPSM) and Jérémie Houssineau
+        (NTU).
       </p>
       <p class="card-desc">
-        Post-internship extension, carried out independently (not supervised): tested a closed-form
-        precision variant of uCBOpt on LoRA fine-tuning of a small LLM (Qwen2.5-0.5B).
+        Tested a closed-form precision variant of uCBOpt on LoRA fine-tuning of a small LLM
+        (Qwen2.5-0.5B) in a post-internship extension, not supervised.
       </p>
       <div class="card-meta">
         <span class="chip">Uncertainty Quantification</span>
@@ -544,17 +520,18 @@
     <div class="skills-grid">
       <div class="skill-group">
         <h4>LLM / NLP</h4>
-        <p>Transformers, Hugging Face, RAG, LoRA fine-tuning, embeddings, retrieval, reranking,
-        LangGraph agents, evaluation</p>
+        <p>RAG, reranking, embeddings, LangChain, LangGraph agents, LoRA fine-tuning, Hugging Face
+        Transformers, evaluation</p>
+      </div>
+      <div class="skill-group">
+        <h4>ML Engineering</h4>
+        <p>FastAPI, SSE streaming, Docker, CI/CD (GitHub Actions), GCP, MLflow, Langfuse, pytest,
+        Git</p>
       </div>
       <div class="skill-group">
         <h4>ML &amp; Deep Learning</h4>
         <p>PyTorch, scikit-learn, XGBoost, GNNs (PyG, DGL), time series, calibration,
         quantization</p>
-      </div>
-      <div class="skill-group">
-        <h4>ML Engineering</h4>
-        <p>Docker, FastAPI (SSE streaming), Langfuse, CI/CD (GitHub Actions), GCP, MLflow, pytest, Git</p>
       </div>
       <div class="skill-group">
         <h4>Programming</h4>
@@ -585,7 +562,9 @@
         Chaussées (ENPC), whose final year was completed with the M.Sc. Mathematics, Vision,
         Learning (MVA) at ENS Paris-Saclay. A gap year was spent on two applied ML
         engineering roles, and the final-year research internship focused on possibilistic
-        variational inference.
+        variational inference. MVA average: 17.19/20 (with Highest Honors). Key courses: ALTEGRAD
+        (text and graph learning, LLM fine-tuning, retrieval), Deep Learning, Bayesian ML,
+        Computational Statistics, Graphs in ML, Time Series ML, Extreme Values.
       </p>
       <ol class="timeline">
         <li><span class="t-year">2020 - 2022</span><span class="t-label">CPGE PCSI/PC*, Lycée Henri-IV</span></li>
