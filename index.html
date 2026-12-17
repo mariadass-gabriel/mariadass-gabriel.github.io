@@ -60,7 +60,9 @@
         RAG system on DORA, NIS2 and the ANSSI approval guide, with hybrid retrieval, reranking, a
         LoRA query rewriter (no retrieval gain) and a search agent. Reranked hybrid retrieval beats
         dense retrieval on recall@5 (0.988 vs 0.916) on 249 questions. The agent is rewritten in
-        LangGraph and served through a FastAPI streaming API with Langfuse tracing.
+        LangGraph and served through a FastAPI streaming API with Langfuse tracing, with a retrieval
+        regression test in CI. vLLM was tested locally on Apple Silicon, with no measurable speed
+        difference.
       </p>
       <div class="card-meta">
         <span class="chip">RAG</span>
@@ -520,8 +522,8 @@
     <div class="skills-grid">
       <div class="skill-group">
         <h4>LLM / NLP</h4>
-        <p>RAG, reranking, embeddings, LangChain, LangGraph agents, LoRA fine-tuning, Hugging Face
-        Transformers, evaluation</p>
+        <p>Embeddings, RAG, reranking, evaluation, LangChain, LangGraph agents, Hugging Face
+        Transformers, LoRA fine-tuning, vLLM</p>
       </div>
       <div class="skill-group">
         <h4>ML Engineering</h4>
